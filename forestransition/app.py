@@ -85,7 +85,7 @@ PAGE_LAYOUT = """
 # ==========================================
 @st.cache_data
 def load_labels():
-    labels = np.load("final_labels.npy")
+    labels = np.load("/final_labels.npy")
     expected_size = N_YEARS * GRID_ROWS * GRID_COLS
     if labels.size != expected_size:
         raise ValueError(
