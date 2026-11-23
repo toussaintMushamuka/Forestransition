@@ -3,6 +3,11 @@ import numpy as np
 import seaborn as sns
 import streamlit as st
 from streamlit_folium import st_folium
+from pathlib import Path
+BASE_DIR = Path(__file__).resolve().parent
+
+
+
 
 # ==========================================
 # 1. CONSTANTS & CONFIGURATIONS
@@ -83,18 +88,25 @@ PAGE_LAYOUT = """
 # ==========================================
 # 2. DATA LOADING (CACHED)
 # ==========================================
+BASE_DIR = Path(__file__).resolve().parent
+
 @st.cache_data
 def load_labels():
-    labels = np.load("/final_labels.npy")
+    labels_path = BASE_DIR / "final_labels.npy"
+    labels = np.load(labels_path)
+
     expected_size = N_YEARS * GRID_ROWS * GRID_COLS
+
     if labels.size != expected_size:
         raise ValueError(
             f"final_labels.npy has {labels.size} values; expected "
             f"{N_YEARS} years x {GRID_ROWS} x {GRID_COLS} = {expected_size}."
         )
+
     labels_per_year = labels.reshape(N_YEARS, -1)
     cluster_maps = labels_per_year.reshape(N_YEARS, GRID_ROWS, GRID_COLS)
     n_clusters = int(labels.max()) + 1
+
     return cluster_maps, n_clusters
 
 
